@@ -4,6 +4,8 @@ const bcrypt = require("bcrypt"); // it is used to hash the password before stor
 const jwt = require("jsonwebtoken");
 
 const authRouter = express.Router(); // this is used to create a new router object that will handle all the routes
+const authMiddleware = require("../middleware/auth.middleware");
+
 
 // Cookie configuration
 const cookieOptions = {
@@ -217,6 +219,26 @@ authRouter.post("/logout", (req, res) => {
 
     return res.status(200).json({
         message: "Logout successful"
+    });
+
+});
+
+// ====================================
+// GET CURRENT USER API
+// GET /api/auth/me
+// ====================================
+
+
+authRouter.get("/me", authMiddleware, (req, res) => {
+
+    return res.status(200).json({
+        message: "User fetched successfully",
+
+        user: {
+            id: req.user._id,
+            name: req.user.name,
+            email: req.user.email
+        }
     });
 
 });
