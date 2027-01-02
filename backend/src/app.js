@@ -7,6 +7,7 @@ const cookieParser = require("cookie-parser");
 const authRouter = require("./routes/auth.routes");
 
 const app = express();
+const workspaceRouter = require("./routes/workspace.routes");
 
 // Middleware
 app.use(express.json());
@@ -15,5 +16,7 @@ app.use(cookieParser());
 
 // Routes
 app.use("/api/auth", authRouter);
+
+app.use("/api/workspaces", workspaceRouter);
 
 module.exports = app;
